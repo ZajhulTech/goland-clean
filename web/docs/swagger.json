@@ -1,0 +1,282 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "API para el programa de lealtad.",
+        "title": "Loyalty Backend App",
+        "termsOfService": "http://example.com/terms/",
+        "contact": {
+            "name": "Soporte API",
+            "url": "http://example.com/support",
+            "email": "soporte@example.com"
+        },
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        },
+        "version": "1.0"
+    },
+    "host": "localhost:8080/api/v1",
+    "paths": {
+        "/client/count": {
+            "get": {
+                "description": "Obtiene el total de clientes inscritos en un rango de fechas opcional",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "client"
+                ],
+                "summary": "Total de clientes por marca",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID de la marca",
+                        "name": "brand_id",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Fecha de inicio en formato YYYY-MM-DD",
+                        "name": "start_date",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Fecha de fin en formato YYYY-MM-DD",
+                        "name": "end_date",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/clients-api_pkg_response.Response"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/clients-api_pkg_response.ResponseError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/clients-api_pkg_response.ResponseError"
+                        }
+                    }
+                }
+            }
+        },
+        "/client/inscription": {
+            "post": {
+                "description": "Crea un nuevo registro de usuario para programa de lealtad",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "client"
+                ],
+                "summary": "Inscripción de usuario",
+                "parameters": [
+                    {
+                        "description": "Datos de inscripción",
+                        "name": "app",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/clients-api_types_request.InscriptionRequestDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/clients-api_pkg_response.Response"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/clients-api_pkg_response.ResponseError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/clients-api_pkg_response.ResponseError"
+                        }
+                    }
+                }
+            }
+        },
+        "/client/target": {
+            "get": {
+                "description": "Consulta los datos de tarjeta asociados a un correo y número de teléfono",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "client"
+                ],
+                "summary": "Consulta tarjeta del usuario",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID de la marca",
+                        "name": "brand_id",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Número de WhatsApp",
+                        "name": "whatsapp_number",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/clients-api_pkg_response.Response"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/clients-api_pkg_response.ResponseError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/clients-api_pkg_response.ResponseError"
+                        }
+                    }
+                }
+            }
+        },
+        "/process/sync-to-bigquery": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "process"
+                ],
+                "summary": "Sincronizar información con bigquery",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/clients-api_pkg_response.Response"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/clients-api_pkg_response.ResponseError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/clients-api_pkg_response.ResponseError"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "clients-api_pkg_response.Response": {
+            "description": "Estructura usada para describir la respuesta estándar de la API.",
+            "type": "object",
+            "properties": {
+                "data": {},
+                "is_error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "clients-api_pkg_response.ResponseError": {
+            "description": "Estructura usada para describir un error en la respuesta de la API.",
+            "type": "object",
+            "properties": {
+                "is_error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "clients-api_types_request.InscriptionRequestDto": {
+            "type": "object",
+            "required": [
+                "birthdate",
+                "brand_id",
+                "email",
+                "gender_id",
+                "last_name",
+                "name",
+                "verification_code",
+                "whatsapp_number"
+            ],
+            "properties": {
+                "birthdate": {
+                    "description": "Formato ISO , El usuario debe ser mayor de 18 años para inscribirse. HTTP 422",
+                    "type": "string"
+                },
+                "brand_id": {
+                    "type": "integer"
+                },
+                "email": {
+                    "type": "string",
+                    "maxLength": 30,
+                    "minLength": 6
+                },
+                "gender_id": {
+                    "description": "1 = Femenino 2 = Masculino 3 = Sin especificar",
+                    "type": "integer"
+                },
+                "last_name": {
+                    "type": "string",
+                    "maxLength": 50,
+                    "minLength": 5
+                },
+                "name": {
+                    "type": "string",
+                    "maxLength": 50,
+                    "minLength": 4
+                },
+                "verification_code": {
+                    "type": "string"
+                },
+                "whatsapp_number": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,23 @@
+﻿
+
+networks:
+  iap-net:
+    name: iap-net
+    driver: bridge
+
+services:
+  app:
+    image: gpoherdezrepository/chatbot-lealtad-clientes:master
+    container_name: api-chatbot-lealtad-clientes
+    ports:
+      - "8081:8080"
+    environment:
+      - APP_DB=Host=host.docker.internal;Port=5436;Database=chatbot_lealtad;Username=usuario_lealtad;Password=!2wESKdjcpcG?00T
+      - DEFAULT_REGISTRATION_POINTS=10
+      - EXPIRATION_TIME_MINUTES=15
+      - FONT_PATH=/app/font/dejavu-sans-bold.ttf
+    volumes:
+      - ./app/font:/app/font
+    command: ["/app/main"]
+    networks:
+      - iap-net

@@ -1,0 +1,194 @@
+definitions:
+  clients-api_pkg_response.Response:
+    description: Estructura usada para describir la respuesta estándar de la API.
+    properties:
+      data: {}
+      is_error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  clients-api_pkg_response.ResponseError:
+    description: Estructura usada para describir un error en la respuesta de la API.
+    properties:
+      is_error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  clients-api_types_request.InscriptionRequestDto:
+    properties:
+      birthdate:
+        description: Formato ISO , El usuario debe ser mayor de 18 años para inscribirse.
+          HTTP 422
+        type: string
+      brand_id:
+        type: integer
+      email:
+        maxLength: 30
+        minLength: 6
+        type: string
+      gender_id:
+        description: 1 = Femenino 2 = Masculino 3 = Sin especificar
+        type: integer
+      last_name:
+        maxLength: 50
+        minLength: 5
+        type: string
+      name:
+        maxLength: 50
+        minLength: 4
+        type: string
+      verification_code:
+        type: string
+      whatsapp_number:
+        type: string
+    required:
+    - birthdate
+    - brand_id
+    - email
+    - gender_id
+    - last_name
+    - name
+    - verification_code
+    - whatsapp_number
+    type: object
+host: localhost:8080/api/v1
+info:
+  contact:
+    email: soporte@example.com
+    name: Soporte API
+    url: http://example.com/support
+  description: API para el programa de lealtad.
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://example.com/terms/
+  title: Loyalty Backend App
+  version: "1.0"
+paths:
+  /client/count:
+    get:
+      consumes:
+      - application/json
+      description: Obtiene el total de clientes inscritos en un rango de fechas opcional
+      parameters:
+      - description: ID de la marca
+        in: query
+        name: brand_id
+        required: true
+        type: integer
+      - description: Fecha de inicio en formato YYYY-MM-DD
+        in: query
+        name: start_date
+        type: string
+      - description: Fecha de fin en formato YYYY-MM-DD
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/clients-api_pkg_response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/clients-api_pkg_response.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/clients-api_pkg_response.ResponseError'
+      summary: Total de clientes por marca
+      tags:
+      - client
+  /client/inscription:
+    post:
+      consumes:
+      - application/json
+      description: Crea un nuevo registro de usuario para programa de lealtad
+      parameters:
+      - description: Datos de inscripción
+        in: body
+        name: app
+        required: true
+        schema:
+          $ref: '#/definitions/clients-api_types_request.InscriptionRequestDto'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/clients-api_pkg_response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/clients-api_pkg_response.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/clients-api_pkg_response.ResponseError'
+      summary: Inscripción de usuario
+      tags:
+      - client
+  /client/target:
+    get:
+      consumes:
+      - application/json
+      description: Consulta los datos de tarjeta asociados a un correo y número de
+        teléfono
+      parameters:
+      - description: ID de la marca
+        in: query
+        name: brand_id
+        required: true
+        type: integer
+      - description: Número de WhatsApp
+        in: query
+        name: whatsapp_number
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/clients-api_pkg_response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/clients-api_pkg_response.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/clients-api_pkg_response.ResponseError'
+      summary: Consulta tarjeta del usuario
+      tags:
+      - client
+  /process/sync-to-bigquery:
+    get:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/clients-api_pkg_response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/clients-api_pkg_response.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/clients-api_pkg_response.ResponseError'
+      summary: Sincronizar información con bigquery
+      tags:
+      - process
+swagger: "2.0"

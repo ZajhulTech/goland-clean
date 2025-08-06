@@ -1,0 +1,38 @@
+tools/
+# Ignora todo lo que esté en app/credentials/
+app/credentials/
+# Archivos binarios generados
+/bin/
+/build/
+/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+
+# Archivos de test temporales
+*.out
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de configuración del entorno
+.env
+.env.*
+
+# Archivos del editor
+.vscode/
+.idea/
+*.swp
+
+# Módulos Go (si deseas ignorarlos, aunque normalmente se incluyen en el repo)
+# /vendor/
+
+# Dependencias descargadas (se pueden regenerar con go mod tidy)
+# Nota: Normalmente NO ignores go.mod y go.sum
+# go.sum solo si tu equipo no lo requiere (no recomendado)
+# go.mod
+# go.sum
